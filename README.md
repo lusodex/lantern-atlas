@@ -2,7 +2,7 @@
 
 An offline Windows map editor for tabletop game masters. Prepare private notes on Bellwater, reveal a discovery and send the group a numbered PNG handout.
 
-[Watch the 35-second walkthrough](portfolio/lantern-atlas.mp4) · [Download the player map](portfolio/Bellwater.png) · [Read the case study](portfolio/case-study.md)
+[Watch the 35-second walkthrough](https://lusodex.github.io/lantern-atlas/portfolio/lantern-atlas.mp4) · [Download the player map](portfolio/Bellwater.png) · [Read the case study](portfolio/case-study.md)
 
 ![The editor and the handout after Old Light is revealed](portfolio/compare.png)
 
