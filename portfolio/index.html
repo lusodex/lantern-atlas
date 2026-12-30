@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lantern Atlas · An offline tabletop map editor</title>
+  <meta name="description" content="See a game master reveal a lighthouse on a map of Bellwater and download the exact handout the players receive." />
+  <style>
+    * { box-sizing:border-box }
+    body { background:#0e191f; color:#fff6e4; margin:0; font:16px/1.6 system-ui,sans-serif; }
+    main { width:min(1300px,90vw); margin:auto; padding:6vh 0 60px }
+    article { display:grid; grid-template-columns:minmax(295px,0.72fr) 1.5fr; align-items:center; gap:4vw; margin-bottom:62px }
+    h1,h2 { font:normal clamp(46px,5vw,78px)/1.02 Georgia,serif; letter-spacing:-.05em; margin:.32em 0 }
+    h2 { font-size:clamp(32px,3vw,43px);margin-top:36px }
+    p {margin:12px 0;color:#bdcccf;max-width:780px}
+    .kicker,figcaption {color:#f5c680;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650}
+    .buttons {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .download {display:inline-block;background:#f5c680;color:#132129;font-weight:650;padding:12px 18px;border-radius:7px;text-decoration:none;font-size:15px}
+    .download:hover {background:#ffda9a}
+    button {cursor:pointer; font:inherit; color:#f5c680; border:1px solid #f5c68077; padding:11px 16px; background:transparent;border-radius:7px;font-weight:600;font-size:15px}
+    button:hover {background:#f5c68014}
+    dialog {position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;background:#0e191f;border:0;color:inherit}
+    dialog[open] {display:flex;flex-direction:column}
+    dialog div {display:flex;gap:16px;align-items:center;padding:6px 14px;font-size:13px;color:#bdcccf;border-bottom:1px solid #ffffff25}
+    dialog button {font-size:14px;padding:5px 10px;flex-shrink:0}
+    dialog iframe {border:0;width:100%;flex:1;min-height:0}
+    body:has(dialog[open]) {overflow:hidden}
+    video,img {width:100%;display:block;height:auto;box-shadow:0 8px 28px #05090c40;border-radius:9px;outline:1px solid #ffffff20}
+    section,footer {border-top:1px solid #ffffff25}
+    .pair {display:grid;grid-template-columns:1.28fr 1fr;gap:24px;margin:28px 0}
+    figure {margin:0}
+    figcaption {margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;letter-spacing:.08em}
+    figure img {transition:transform .17s}
+    figure a:hover img {transform:translateY(-3px)}
+    a:focus-visible {outline:2px solid #f5c680;outline-offset:5px}
+    a {color:#f5c680}
+    small {color:#afbec5;display:block;margin-top:12px;font-size:13px}
+    details {padding:18px 0}
+    summary {cursor:pointer;color:#f5c680}
+    footer {margin-top:24px;padding-top:20px;color:#9babaf;font-size:14px}
+    @media(max-width:940px){article{grid-template-columns:1fr;gap:32px;margin:0 0 42px}.pair{grid-template-columns:1fr}main{padding:30px 0}}
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <div>
+      <div class="kicker">Windows · Offline map editor</div>
+      <h1>Lantern Atlas</h1>
+      <p>The players found the lighthouse. The smuggling route is still a secret.</p>
+      <p>Watch a game master reveal Old Light and export a handout for tonight’s session.</p>
+      <div class="buttons">
+        <button id="try" hidden>Try the editor</button>
+        <a class="download" href="Bellwater.png" download="Bellwater.png">Download the player PNG ↓</a>
+      </div>
+      <small>Self-directed project · Fictional setting</small>
+    </div>
+    <video controls playsinline preload="metadata" poster="editor.png" aria-label="Captioned Lantern Atlas Windows walkthrough" src="lantern-atlas.mp4"></video>
+  </article>
+  <section>
+    <h2>Two views of Bellwater</h2>
+    <p>The editor shows both pins and the private route. The PNG contains one numbered pin and the clue “The lamp burns green at low tide.” Open either image for a closer look.</p>
+    <div class="pair">
+      <figure><figcaption>Game master · Editor <span>↗</span></figcaption><a href="revealed.png"><img src="revealed.png" alt="Editor showing Old Light, the hidden cove and the game master’s private note" /></a></figure>
+      <figure><figcaption>Players · Exported PNG <span>↗</span></figcaption><a href="Bellwater.png"><img src="Bellwater.png" alt="The exported Bellwater map has one pin at the lighthouse and only its public caption in the legend" /></a></figure>
+    </div>
+    <details>
+      <summary>What happens to the private note?</summary>
+      <p>Rust saves notes and pin positions in a local SQLite database. The Svelte editor hands the renderer only revealed locations, with a name, coordinates and public caption for each. The Windows encoder receives pixels and writes a new PNG.</p>
+      <p>In the installed Windows test, changing the private note, moving the hidden pin and reopening the app at a different size produced a byte-for-byte identical PNG.</p>
+    </details>
+  </section>
+  <footer>Lantern Atlas · Rust, Tauri, SQLite, Svelte and TypeScript</footer>
+</main>
+<dialog aria-label="Interactive browser demo">
+  <div><button id="back">← Back to portfolio</button><span>Browser demo · Saved in this browser</span></div>
+  <iframe title="Interactive Lantern Atlas editor"></iframe>
+</dialog>
+<script>
+  // The standalone build supplies the editor and local media before this script.
+  const link = document.querySelector('.download');
+  if (location.protocol === 'file:' && link.protocol === 'file:') {
+    link.removeAttribute('download');
+    link.textContent = 'Open the player PNG ↗';
+  }
+  const demo = document.querySelector('dialog');
+  document.querySelector('#try').onclick = () => demo.showModal();
+  document.querySelector('#back').onclick = () => demo.close();
+</script>
+</body>
+</html>

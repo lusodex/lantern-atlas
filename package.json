@@ -1,0 +1,44 @@
+{
+  "name": "lantern-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "desktop": "tauri dev",
+    "package": "tauri build --bundles nsis",
+    "test": "node --test tests/*.test.ts",
+    "test:browser": "node --test tests/browser.mjs",
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "format": "prettier --write src tests scripts",
+    "portfolio": "node tests/portfolio.mjs",
+    "share": "node scripts/share.mjs",
+    "test:share": "node --test tests/share.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/crimson-pro": "^5.2.0",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@lucide/svelte": "^1.94.0",
+    "@tauri-apps/api": "~2.12.0",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@sveltejs/vite-plugin-svelte": "^7",
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^24",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3",
+    "prettier-plugin-svelte": "^4",
+    "sharp": "^0.35.6",
+    "svelte-check": "^4.8.1",
+    "typescript": "^6.0.3",
+    "vite": "^8"
+  }
+}

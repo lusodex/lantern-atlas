@@ -1,0 +1,63 @@
+# Project-generated files
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+.cache/
+release/
+*.local
+*.sqlite*
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local.*
+.envrc
+.npmrc
+.yarnrc.local.yml
+.netrc
+.netrw
+.pypirc
+.git-credentials
+.aws/
+.ssh/
+.kube/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials.json
+secrets.json
+/private/
+
+# Local databases, logs, and editor files
+*.db
+*.db-*
+*.db3*
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Local dependencies, builds, and scratch files
+coverage/
+tmp/
+temp/
+*.zip
+*.7z
+*.tar
+*.tgz
+
+# Local desktop certificates and installers
+*.msi
+*.exe
+*.dmg
+*.AppImage
